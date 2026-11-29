@@ -128,6 +128,9 @@ class FormatterPlugin(BasePlugin):
     """
     group_name = 'format'
 
+    # Optional key identifying this formatter's enable option.
+    format_options_key = None
+
     def __init__(self, **kwargs):
         """
         :param env: an class:`Environment` instance
@@ -138,6 +141,10 @@ class FormatterPlugin(BasePlugin):
         self.enabled = True
         self.kwargs = kwargs
         self.format_options = kwargs['format_options']
+
+        if self.format_options_key is not None:
+            group, option = self.format_options_key
+            self.enabled = self.format_options[group][option]
 
     def format_headers(self, headers: str) -> str:
         """Return processed `headers`
